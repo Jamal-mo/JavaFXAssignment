@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.fullstackproject.MainController"
+            stylesheets="@style.css">
+
+    <top>
+        <MenuBar>
+            <menus>
+                <Menu text="File">
+                    <items>
+                        <MenuItem text="New"/>
+                        <MenuItem text="Open"/>
+                        <MenuItem text="Exit"/>
+                    </items>
+                </Menu>
+                <Menu text="Edit"/>
+                <Menu text="Theme"/>
+                <Menu text="Help"/>
+            </menus>
+        </MenuBar>
+    </top>
+
+    <left>
+        <VBox alignment="TOP_CENTER" spacing="20" styleClass="left-pane">
+            <ImageView fitHeight="150"
+                       fitWidth="150"
+                       preserveRatio="true">
+                <image>
+                    <Image url="@images/profile.jpg"/>
+                </image>
+            </ImageView>
+        </VBox>
+    </left>
+
+    <center>
+        <TableView fx:id="tableView">
+            <columns>
+                <TableColumn fx:id="idColumn" text="ID"/>
+                <TableColumn fx:id="firstNameColumn" text="First Name"/>
+                <TableColumn fx:id="lastNameColumn" text="Last Name"/>
+                <TableColumn fx:id="departmentColumn" text="Department"/>
+                <TableColumn fx:id="majorColumn" text="Major"/>
+                <TableColumn fx:id="emailColumn" text="Email"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <right>
+        <BorderPane styleClass="right-pane">
+
+            <top>
+                <VBox spacing="10" alignment="TOP_CENTER">
+                    <TextField fx:id="idField" promptText="ID"/>
+                    <TextField fx:id="firstNameField" promptText="First Name"/>
+                    <TextField fx:id="lastNameField" promptText="Last Name"/>
+                    <TextField fx:id="departmentField" promptText="Department"/>
+                    <TextField fx:id="majorField" promptText="Major"/>
+                    <TextField fx:id="emailField" promptText="Email"/>
+                    <TextField fx:id="imageField" promptText="ImageURL"/>
+                </VBox>
+            </top>
+
+            <bottom>
+                <VBox spacing="10" alignment="BOTTOM_CENTER">
+                    <Button text="Clear" onAction="#handleClear"/>
+                    <Button text="Add" onAction="#handleAdd"/>
+                    <Button text="Delete" onAction="#handleDelete"/>
+                    <Button text="Edit" onAction="#handleEdit"/>
+                </VBox>
+            </bottom>
+
+        </BorderPane>
+    </right>
+
+    <bottom>
+        <Pane styleClass="bottom-bar"/>
+    </bottom>
+
+</BorderPane>
